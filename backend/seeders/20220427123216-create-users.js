@@ -26,8 +26,8 @@ module.exports = {
         updatedAt: "2023-01-22 10:34:24.404+01",
       },
       {
-        username: "Cypress user",
-        email: "cypressUser@example.com",
+        username: "Test user",
+        email: "testUser@example.com",
         password: await bcryptHash("s3cret"),
         createdAt: "2023-01-22 10:34:24.404+01",
         updatedAt: "2023-01-22 10:34:24.404+01",

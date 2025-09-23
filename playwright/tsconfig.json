@@ -2,7 +2,7 @@
     "compilerOptions": {
         "target": "es5",
         "lib": ["es5", "dom"],
-        "types": ["cypress", "node", "cypress-plugin-steps"],
+        "types": ["playwright", "node"],
         "resolveJsonModule": true,
         "esModuleInterop": true,
         "skipLibCheck": true

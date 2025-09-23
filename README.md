@@ -1,18 +1,14 @@
 # ![RealWorld Example App](logo.png)
-This is exemplary project of E2E tests written in Cypress + TypeScript, using Page Object Model pattern. Application under test is a Medium.com colne (called [Conduit](https://demo.realworld.io/#/)) 
+This is exemplary project of E2E tests written in Playwright + TypeScript, using Page Object Model pattern. Application under test is a Medium.com clone (called [Conduit](https://demo.realworld.io/#/)) 
 
 Frontend and backend was done by [TonyMckes](https://github.com/TonyMckes/conduit-realworld-example-app) with my little modifications. 
-
-- **Reporting**: cypress-mochawesome-reporter
-- **Visual regression**: TODO
-- **Continous integration**: TODO
 
 <br>
 
 ## **Test strategy**
 Visual documentation of the application most important areas ([Conduit mind map](https://miro.com/app/board/uXjVPyTICs0=/?share_link_id=723710348292)).
 
-![Condiut mind map](conduit-mind-map.png)
+![Conduit mind map](conduit-mind-map.png)
 
 ### Capability test charters
 Before writing any E2E tests, I documented the various capabilities of the application that I plan to cover with tests.
@@ -43,13 +39,13 @@ To install the project on your computer, follow these steps:
 1. Clone the repository to your local machine.
 
    ```bash
-   git clone https://github.com/HubertArciszewski95/cypress-realworld-example.git
+   git clone https://github.com/HubertArciszewski95/playwright-realworld-example.git
    ```
 
 2. Navigate to the project directory.
 
    ```bash
-   cd cypress-realworld-example
+   cd playwright-realworld-example
    ```
 
 3. Install project dependencies by running the command:
@@ -60,7 +56,7 @@ To install the project on your computer, follow these steps:
 
 ### Configuration
 
-In the [`backend`](backend/) directory, duplicate and remane the`.env.example` file, name it `.env`, and modify it to set all the required private development environment variables.
+In the [`backend`](backend/) directory, duplicate the`.env.example` file, rename it to `.env`, and modify it to set all the required private development environment variables.
 
 > You can run the following command to populate your database with test data:
 

@@ -13,7 +13,7 @@ module.exports = {
         name: "Testing"
       },
       {
-        name: "Cypress"
+        name: "Playwright"
       },
       {
         name: "API"

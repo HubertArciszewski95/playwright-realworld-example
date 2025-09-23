@@ -5,7 +5,7 @@ should display user settings form validation errors:
  - when wrong email format
 
 should be able to update avatar, username bio, email and password
-- Check if form was prefiled
+- Check if form was prefilled
 
 
 TODO:
@@ -13,7 +13,7 @@ Add validation in form for:
 - Username input
 - Email input
 
-When form submitted then display notofication
+When form submitted then display notification
 - Success
 - Error
 
