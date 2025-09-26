@@ -1,20 +1,11 @@
-import { test, expect, Page } from "@playwright/test"
-
-// TODO:
-// - Automate auth suite
-// - API login util
-// - Automate header suite
-// - Component objects (Create input CO in FE repo and reuse test)
-// - Select local test reporter 
-// - navigate method same as in RIPL?
-// - Add antd datepicker to rewrite whole date-picker CO from cypress to PW (See how hard will be deconstruct .then())
-// - Better logs
-// - Automate article suite
+import { test, expect } from "@playwright/test"
+import { faker } from '@faker-js/faker';
+import { RegisterPage } from "../page-object/register-page";
 
 test.describe('Authentication', () => {
-    // const registerPage = new RegisterPage();
-    // const loginPage = new LoginPage();
-    // const header = new Header();
+    let registerPage: RegisterPage;
+    // let loginPage = new LoginPage();
+    // let header = new Header();
 
     const wrongEmailFormat = [
         "plainaddress",      // Missing @ sign and domain
@@ -23,42 +14,60 @@ test.describe('Authentication', () => {
         "email@domain",      // Missing top level domain (.com/.net/.org/etc)
     ];
 
-    test.beforeAll(() => {
-        // This clean and seed DB.
-        // Where I should run this?
-        // cy.task("db:seed"); TODO: 
+    // test.beforeAll(() => {
+    // This clean and seed DB.
+    // Where I should run this?
+    // cy.task("db:seed"); 
+    // });
+
+    test.beforeEach(async ({ page }) => {
+        registerPage = new RegisterPage(page);
     });
 
     test('should redirect unauthenticated user to home page', async ({ page }) => {
-        // cy.visit("/settings");
-        // cy.location("hash").should("equal", "#/");
+        // TODO: Extract it to one place (Navigate method + enums?)
+        await page.goto("#/settings");
+
+        // TODO: Extract URL value one place (Navigate method + enums?)
+        await expect(page).toHaveURL(`#/`);
     });
 
     test.describe('Register', () => {
 
-        test.beforeEach(() => {
-            // registerPage.visit();
+        test.beforeEach(async () => {
+            await registerPage.visit();
+
+            // TODO: What navigation approach to use?
+            // await registerPage.visit();
+            // await visit(PageEnum.Register);
         });
 
         test('should display correct link to login page', async ({ page }) => {
-            // cy.contains("Sign in to your account").should("be.visible").and('have.attr', 'href', '#/login');
+            // TODO: Extract URL value to one place
+            await expect(page.getByRole('link', { name: 'Sign in to your account' })).toHaveAttribute('href', '#/login');
         });
 
         test('should redirect to home page after registering, as logged in', async ({ page }) => {
-            // const username = faker.internet.userName();
-            // const email = `${username}@example.com`;
-            // const password = "testPassword";
+            // const registerPage = new RegisterPage(page);
 
-            // registerPage.typeUsername(username);
+            const username = faker.internet.userName();
+            const email = `${username}@example.com`;
+            const password = "testPassword";
+
+            await registerPage.typeUsername(username);
+            await expect(registerPage.elements.usernameInput()).toHaveValue(username);
             // registerPage.typeEmail(email);
             // registerPage.typePassword(password);
             // registerPage.clickSignUp();
 
-            // cy.step("Should redirect to Home page");
-            // cy.location("hash").should("equal", "#/");
+            test.step("Redirected to Home page", async () => {
+                // await expect(page).toHaveURL(`#/`);
+            });
 
-            // cy.step("User should be logged in");
-            // header.elements.navItems().filter(":visible").should("contain", username);
+            test.step("User was logged in", async () => {
+                // header.elements.navItems().filter(":visible").should("contain", username);
+            });
+
         });
 
         test('should display register form validation errors', async ({ page }) => {

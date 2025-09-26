@@ -3,19 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-    "repository": {
+  "repository": {
     "type": "git",
     "url": "https://github.com/HubertArciszewski95/playwright-realworld-example"
   },
+  "homepage": "https://github.com/HubertArciszewski95/playwright-realworld-example#readme",
   "author": "",
   "license": "ISC",
-  "homepage": "",
   "workspaces": [
     "backend",
     "frontend"
   ],
   "scripts": {
-    "pw:open": "TODO",
+    "pw:open": "npx playwright test --ui",
     "pw:run": "npx playwright test",
     "pw:show-report": "npx playwright show-report playwright/report",
     "start": "npm run build -w frontend && npm run start -w backend",
