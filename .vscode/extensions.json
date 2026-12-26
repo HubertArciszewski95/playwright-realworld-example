@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "fanaticpythoner.better-todo-tree",
+    "streetsidesoftware.code-spell-checker",
+    "pkief.material-icon-theme",
+    "ms-playwright.playwright",
+    // TODO: Replace below with Biome
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode"
+  ]
+}

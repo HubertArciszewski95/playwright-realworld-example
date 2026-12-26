@@ -1,9 +1,20 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
+import path from "path";
 
 // TODO:
-// - Automate auth suite
-// - API login util
-// - Automate header suite
+// Automate register suite
+// - Setup basic framework patterns
+// - Ask AI to verify test coverage (DONE)
+// API Login util
+// Create AI instructions
+// Use AI to generate e2e tests for below suites:
+// - Login
+// - Navigation header
+// - Settings
+// Implement DB cleanup
+
+// TODO:
 // - Select local test reporter
 // - Add antd datepicker to rewrite whole date-picker CO from cypress to PW (See how hard will be deconstruct .then())
 // - Better logs
@@ -14,60 +25,44 @@ import { defineConfig, devices } from '@playwright/test';
 // - Configure CI
 //  - Test trace viewer
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 export default defineConfig({
-  testDir: './playwright/tests',
-  outputDir: './playwright/test-results', // <-- Test artifacts (screenshots, traces, videos)
-  reporter: [[
-    'html', {
-      title: "Conduit test report",
-      outputFolder: './playwright/report',
-      open: 'never',
-    }]],
-  /* Run tests in files in parallel */
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    baseURL: 'http://localhost:3000/',
-
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on',
-    screenshot: 'only-on-failure',
-  },
-
-  /* Configure projects for major browsers */
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+    testDir: "./playwright/tests",
+    outputDir: "./playwright/test-results", // <-- Test artifacts (screenshots, traces, videos)
+    reporter: [
+        [
+            "html",
+            {
+                title: "Conduit test report",
+                outputFolder: "./playwright/report",
+                open: "never",
+            },
+        ],
+    ],
+    expect: { timeout: 5_000 },
+    /* Run tests in files in parallel */
+    fullyParallel: true,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 1 : 0,
+    /* Opt out of parallel tests on CI. */
+    workers: process.env.CI ? 1 : undefined,
+    /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+    use: {
+        baseURL: "http://localhost:3000/",
+        actionTimeout: 5_000,
+        trace: "retain-on-failure",
+        screenshot: "only-on-failure",
     },
+    projects: [
+        {
+            name: "chromium",
+            use: { ...devices["Desktop Chrome"] },
+        },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
-
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-  ],
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
+        // {
+        //   name: 'firefox',
+        //   use: { ...devices['Desktop Firefox'] },
+        // },
+    ],
 });

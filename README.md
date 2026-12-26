@@ -94,13 +94,13 @@ To run the tests, run one of the following command:
 
 > Headless mode
 ```bash
-npm run cy:run
+npm run pw:run
 ``` 
 <br>
 
-> Open cypress UI
+> Open Playwright UI
 ```bash
-npm run cy:open
+npm run pw:open
 ```
 <br>
 
