@@ -22,7 +22,7 @@ export class RegisterPage {
         passwordInput: () => this.page.getByTestId("password-input"),
         signUpButton: () => this.page.getByTestId("signup-btn"),
         validationMessage: (inputName: InputName) => this.page.getByTestId(`${inputName}-validation-msg`),
-        // errorMessage: () => commonElements.errorMessage(),
+        errorMessage: () => this.page.getByTestId("error-message"),
     };
 
     async visit() {
@@ -64,11 +64,8 @@ export class RegisterPage {
     }
 
     async clickSignUp() {
-        // cy.intercept("POST", `${Cypress.env("API_URL")}/users`).as("signup");
-
         await test.step("Click Sign Up button", async () => {
             await this.elements.signUpButton().click();
-            // cy.wait("@signup");
         });
     }
 

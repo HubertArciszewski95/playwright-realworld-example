@@ -26,8 +26,15 @@ module.exports = {
         updatedAt: "2023-01-22 10:34:24.404+01",
       },
       {
-        username: "Test user",
-        email: "testUser@example.com",
+        username: "TestUser1",
+        email: "testUser1@example.com",
+        password: await bcryptHash("s3cret"),
+        createdAt: "2023-01-22 10:34:24.404+01",
+        updatedAt: "2023-01-22 10:34:24.404+01",
+      },
+      {
+        username: "TestUser2",
+        email: "testUser2@example.com",
         password: await bcryptHash("s3cret"),
         createdAt: "2023-01-22 10:34:24.404+01",
         updatedAt: "2023-01-22 10:34:24.404+01",

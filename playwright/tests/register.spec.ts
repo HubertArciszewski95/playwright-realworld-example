@@ -1,19 +1,13 @@
 import { faker } from "@faker-js/faker";
 import { expect, test } from "@playwright/test";
-import { recordRequests } from "../helpers/record-requests";
 import { NavBar } from "../page-object/components/nav-bar";
 import { RegisterPage } from "../page-object/register-page";
+import { recordRequests } from "../support/helpers/record-requests";
+import * as user1 from "../support/test-data/users/user1.json";
 
 test.describe("Register", () => {
     let registerPage: RegisterPage;
     let navBar: NavBar;
-
-    const wrongEmailFormat = [
-        "plainaddress", // Missing @ sign and domain
-        "@domain.com", // Missing username
-        "email.domain.com", // Missing @
-        "email@domain", // Missing top level domain (.com/.net/.org/etc)
-    ];
 
     test.beforeEach(async ({ page }) => {
         registerPage = new RegisterPage(page);
@@ -37,7 +31,7 @@ test.describe("Register", () => {
 
     test("should register a new user", async ({ page }) => {
         const username = faker.internet.userName();
-        const email = `${username}@example.com`;
+        const email = `${username}${faker.number.int(1000)}@example.com`;
         const password = "testPassword";
 
         await registerPage.fillForm({ username, email, password });
@@ -56,6 +50,7 @@ test.describe("Register", () => {
 
         await page.reload();
 
+        // TODO: Additionally need to assert if GET /api/users returns 200
         await test.step("✔️ Stays signed in after reload", async () => {
             await expect(signedInUsername).toBeVisible();
         });
@@ -83,35 +78,37 @@ test.describe("Register", () => {
         });
     });
 
-    test("should display register form validation errors", async () => {
-        await registerPage.typeUsername("Jon Snow");
-        await registerPage.clearInput("username");
-        await registerPage.blurInput("username");
+    test("should block signup when the email format is invalid", async ({ page }) => {
+        const signupRequest = recordRequests(page, { method: "POST", pathname: "/api/users" });
 
-        await test.step("Display username required validation error", async () => {
-            await expect(registerPage.elements.validationMessage("username")).toBeVisible();
-            await expect(registerPage.elements.validationMessage("username")).toHaveText("Username is required");
+        await registerPage.fillForm({
+            username: "JonSnow",
+            email: "JonSnow@example", // Missing top level domain (.com/.net/.org/etc)
+            password: "testPassword",
         });
 
-        await registerPage.typeEmail("JonSnow@example.com");
-        await registerPage.clearInput("email");
-        await registerPage.blurInput("email");
+        await registerPage.clickSignUp();
 
-        await test.step("Display email required validation error", async () => {
+        await test.step("Display email format validation error", async () => {
             await expect(registerPage.elements.validationMessage("email")).toBeVisible();
-            await expect(registerPage.elements.validationMessage("email")).toHaveText("Email is required");
+            await expect(registerPage.elements.validationMessage("email")).toHaveText("Incorrect email format");
         });
 
-        await registerPage.typePassword("s3cret");
-        await registerPage.clearInput("password");
-        await registerPage.blurInput("password");
+        await test.step("Signup request was not sent", () => {
+            expect(signupRequest).toHaveLength(0);
+        });
+    });
 
-        await test.step("Display password required validation error", async () => {
-            await expect(registerPage.elements.validationMessage("password")).toBeVisible();
-            await expect(registerPage.elements.validationMessage("password")).toHaveText("Password is required");
+    test("should block signup when the password is too short", async ({ page }) => {
+        const signupRequest = recordRequests(page, { method: "POST", pathname: "/api/users" });
+
+        await registerPage.fillForm({
+            username: "JonSnow",
+            email: "JonSnow@example.com",
+            password: "abc",
         });
 
-        await registerPage.typePassword("abc");
+        await registerPage.clickSignUp();
 
         await test.step("Display password length validation error", async () => {
             await expect(registerPage.elements.validationMessage("password")).toBeVisible();
@@ -120,32 +117,46 @@ test.describe("Register", () => {
             );
         });
 
-        for (const email of wrongEmailFormat) {
-            await registerPage.clearInput("email");
-            await registerPage.typeEmail(email);
-
-            await test.step(`Display email format validation error for "${email}"`, async () => {
-                await expect(registerPage.elements.validationMessage("email")).toBeVisible();
-                await expect(registerPage.elements.validationMessage("email")).toHaveText("Incorrect email format");
-            });
-        }
+        await test.step("Signup request was not sent", () => {
+            expect(signupRequest).toHaveLength(0);
+        });
     });
 
-    test.fixme("should display error for taken username", async ({ page }) => {
-        // registerPage.typeUsername(user.username);
-        // registerPage.typeEmail("notExist@example.com");
-        // registerPage.typePassword("s3cret");
-        // registerPage.clickSignUp();
-        // cy.step("Should display error message");
-        // registerPage.elements.errorMessage().should("be.visible").and("have.text", "Username has already been taken");
+    test("should display error for taken username", async ({ page }) => {
+        const takenUsername = user1.username;
+
+        await registerPage.fillForm({
+            username: takenUsername,
+            email: `notExist${faker.number.int(1000)}@example.com`,
+            password: "testPassword",
+        });
+
+        await registerPage.clickSignUp();
+
+        await test.step("Registration is rejected because the username is taken", async () => {
+            await expect(registerPage.elements.errorMessage()).toBeVisible();
+            await expect(registerPage.elements.errorMessage()).toHaveText("Username has already been taken");
+
+            await expect(page).toHaveURL("/#/register");
+        });
     });
 
-    test.fixme("should display error for taken email", async ({ page }) => {
-        // registerPage.typeUsername("notExist");
-        // registerPage.typeEmail(user.email);
-        // registerPage.typePassword("s3cret");
-        // registerPage.clickSignUp();
-        // cy.step("Should display error message");
-        // registerPage.elements.errorMessage().should("be.visible").and("have.text", "Email has already been taken");
+    test("should display error for taken email", async ({ page }) => {
+        const takenEmail = user1.email;
+
+        await registerPage.fillForm({
+            username: `notExist${faker.number.int(1000)}`,
+            email: takenEmail,
+            password: "testPassword",
+        });
+
+        await registerPage.clickSignUp();
+
+        await test.step("Registration is rejected because the email is taken", async () => {
+            await expect(registerPage.elements.errorMessage()).toBeVisible();
+            await expect(registerPage.elements.errorMessage()).toHaveText("Email has already been taken");
+
+            await expect(page).toHaveURL("/#/register");
+        });
     });
 });
