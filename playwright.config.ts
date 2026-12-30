@@ -2,29 +2,6 @@ import { defineConfig, devices } from "@playwright/test";
 import dotenv from "dotenv";
 import path from "path";
 
-// TODO:
-// Automate register suite
-// - Setup basic framework patterns
-// - Ask AI to verify test coverage (DONE)
-// API Login util
-// Create AI instructions
-// Use AI to generate e2e tests for below suites:
-// - Login
-// - Navigation header
-// - Settings
-// Implement DB cleanup
-
-// TODO:
-// - Select local test reporter
-// - Add antd datepicker to rewrite whole date-picker CO from cypress to PW (See how hard will be deconstruct .then())
-// - Better logs
-// - Automate article suite
-// - Navigate method same as in RIPL?
-// - Switching envs (local, test)
-// - Component objects (Create input CO in FE repo and reuse???)
-// - Configure CI
-//  - Test trace viewer
-
 dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 export default defineConfig({

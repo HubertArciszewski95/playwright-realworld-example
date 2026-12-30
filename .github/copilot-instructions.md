@@ -1,8 +1,4 @@
 # Project context
+<!-- A short product description which gives AI the context in which code and tests will be interpret -->
 
-This repository contains Conduit, a RealWorld-style application, and Playwright
-end-to-end tests used to learn test automation.
-
-- `frontend/` contains the React application.
-- `backend/` contains the Express API, Sequelize models, and PostgreSQL integration.
-- `playwright/` contains TypeScript Playwright tests.
+Conduit is an article-publishing application where users write and publish articles, follow authors, and comment on articles.

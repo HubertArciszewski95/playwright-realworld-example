@@ -15,4 +15,4 @@ and help me understand the reasoning behind proposed solutions.
 
 
 ## Rules
-- Focus on E2E, API tests; don't change application code unless I ask.
+- Focus on E2E, API tests; don't change application code.

@@ -10,7 +10,7 @@ type NavItemName =
     | "Settings"
     | "Logout"
 
-export class NavBar {
+export class NavBarComponent {
     private page: Page;
 
     constructor(page: Page) {
@@ -20,7 +20,7 @@ export class NavBar {
     elements = {
         navItems: () => this.page.getByTestId("nav-item"),
         navItem: (navItemName: NavItemName) => this.elements.navItems().getByText(navItemName, { exact: true }),
-        usernameItem: (username: string) => this.elements.navItems().getByText(username, {exact: true}),
+        usernameItem: (username: string) => this.elements.navItems().getByText(username, { exact: true }),
         // dropdownMenuItems: () => commonElements.dropdownMenuItems(),
         // dropdownMenuItem: (menuItem: NavItemName) => commonElements.dropdownMenuItem(menuItem),
     };

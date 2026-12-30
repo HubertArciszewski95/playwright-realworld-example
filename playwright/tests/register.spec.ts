@@ -1,17 +1,17 @@
 import { faker } from "@faker-js/faker";
 import { expect, test } from "@playwright/test";
-import { NavBar } from "../page-object/components/nav-bar";
+import { NavBarComponent } from "../page-object/components/nav-bar-component";
 import { RegisterPage } from "../page-object/register-page";
 import { recordRequests } from "../support/helpers/record-requests";
 import * as user1 from "../support/test-data/users/user1.json";
 
 test.describe("Register", () => {
     let registerPage: RegisterPage;
-    let navBar: NavBar;
+    let navBar: NavBarComponent;
 
     test.beforeEach(async ({ page }) => {
         registerPage = new RegisterPage(page);
-        navBar = new NavBar(page);
+        navBar = new NavBarComponent(page);
 
         await registerPage.visit();
 
